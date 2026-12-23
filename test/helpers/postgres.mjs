@@ -45,7 +45,9 @@ export async function startPostgres() {
     path.join(data, 'postgresql.conf'),
     `\nport = ${port}\nlisten_addresses = '127.0.0.1'\nunix_socket_directories = ''\nfsync = off\nautovacuum = off\njit = off\n${preload ? "shared_preload_libraries = 'pg_stat_statements'\n" : ''}`,
   );
-  const started = call('pg_ctl', ['-D', data, '-l', path.join(dir, 'log.txt'), '-w', 'start'], { stdio: 'ignore' });
+  // macOS: the server does not start in a shell without a locale, such as SSH.
+  const locale = { ...process.env, LC_ALL: process.env.LC_ALL || 'C' };
+  const started = call('pg_ctl', ['-D', data, '-l', path.join(dir, 'log.txt'), '-w', 'start'], { stdio: 'ignore', env: locale });
   if (started.status !== 0) throw new Error(`pg_ctl start failed: ${fs.readFileSync(path.join(dir, 'log.txt'), 'utf8')}`);
 
   // Settings of the person who runs the tests must not lead to another server.
