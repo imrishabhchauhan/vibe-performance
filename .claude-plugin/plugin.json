@@ -1,0 +1,14 @@
+{
+  "name": "vibe-performance",
+  "displayName": "Vibe Performance",
+  "version": "2.0.0",
+  "description": "Measure, audit and improve speed, scalability and reliability in any stack, with scripts that prove the result.",
+  "author": {
+    "name": "Rishabh Chauhan",
+    "url": "https://github.com/imrishabhchauhan"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-performance",
+  "repository": "https://github.com/imrishabhchauhan/vibe-performance",
+  "license": "MIT",
+  "keywords": ["performance", "scalability", "reliability", "database", "caching"]
+}

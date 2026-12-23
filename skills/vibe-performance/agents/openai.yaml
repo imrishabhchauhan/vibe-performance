@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe Performance'
+  short_description: 'Measure, audit and improve speed and reliability'
+  default_prompt: 'Use $vibe-performance to find out why this is slow. Report the causes with numbers and change nothing yet.'

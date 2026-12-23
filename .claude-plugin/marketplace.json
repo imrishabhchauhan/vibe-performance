@@ -1,0 +1,14 @@
+{
+  "name": "vibe-performance",
+  "description": "Measure, audit and improve speed, scalability and reliability in any stack, with scripts that prove the result.",
+  "owner": {
+    "name": "Rishabh Chauhan"
+  },
+  "plugins": [
+    {
+      "name": "vibe-performance",
+      "source": "./",
+      "description": "Measure, audit and improve speed, scalability and reliability in any stack, with scripts that prove the result."
+    }
+  ]
+}

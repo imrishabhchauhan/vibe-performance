@@ -1,0 +1,5 @@
+# The text agents read keeps the exact bytes its size limits are checked against.
+skills/*/SKILL.md
+skills/*/references/
+docs/sources/
+package-lock.json
