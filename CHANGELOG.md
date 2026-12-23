@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Says where this skill ends and Vibe UI begins. A single menu or animation that stutters no longer starts both skills.
+
 ## 2.0.0
 
 - One short map and 15 topic files. Each rule has one home, and a check keeps it that way.

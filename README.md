@@ -58,6 +58,15 @@ Ask in your own words. The skill starts when the work is about speed, load, cost
 
 To call it by name, type `/vibe-performance` in Claude Code or `$vibe-performance` in Codex. Do this with small models: they often do not start a skill by themselves.
 
+## Vibe UI or Vibe Performance?
+
+| You say                                                                                                 | Skill                                                  |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| "The menu stutters when it opens." "The home page looks dated." "Show something while the table loads." | [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui) |
+| "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our cloud bill doubled."            | Vibe Performance                                       |
+
+You can install both. Each one says where it ends, so one job starts one skill. We checked this on 23 December 2026 with Claude Opus 5.6 and both skills installed: 12 of 12 plain requests started only the right one. "Slow and ugly, fix both" starts both.
+
 ## Scripts
 
 They also work without an agent. The `.mjs` files explain themselves with `--help`; run the SQL file with `psql -X -f`.

@@ -1,10 +1,10 @@
 ---
 name: vibe-performance
-description: "Use before answering, writing or reviewing anything about speed, load, cost or reliability, in any stack: a slow page, query or API, stutter, timeouts, memory, connection pools, caches, indexes, changes to a table in use, retries, queues, scaling, calls to a language model. Even when the answer looks obvious: it holds database, browser and cloud limits that the usual answer gets wrong, and scripts that measure. Covers finding the cause of something slow or costly, before-and-after numbers and benchmarks, audits, \"will it hold for more users or data\", safe migrations, database row security, and the architecture, targets and limits of a new system before it is built. Not for ordinary feature work, visual design, or making an animation feel nicer."
+description: "Use before answering, writing or reviewing anything about speed, load, cost or reliability, in any stack: a slow page, query or API, slow clicks, typing or scrolling, timeouts, memory, connection pools, caches, indexes, changes to a table in use, retries, queues, scaling, calls to a language model. Even when the answer looks obvious: it holds database, browser and cloud limits that the usual answer gets wrong, and scripts that measure. Covers finding the cause of something slow or costly, before-and-after numbers and benchmarks, audits, \"will it hold for more users or data\", safe migrations, database row security, and the architecture, targets and limits of a new system before it is built. Not for ordinary feature work, visual design, or one menu, dialog or animation that stutters or feels wrong."
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 # Vibe Performance
 
@@ -25,6 +25,8 @@ This file is only a map. **Two steps come first, before you write or answer:**
 | A new system or a big new feature | **Plan.** Open `audit`, settle the targets | Targets and limits. No code before a yes to them |
 
 "No change needed" is a full result. If the target is met or nothing fails at the expected load, say so with the numbers and stop.
+
+**Where this skill ends.** How a screen looks, reads or moves belongs to the skill `vibe-ui`, if it is installed. That includes one menu, dialog or animation that stutters, and the look of a loading state. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here. Asked for both: speed first, then `vibe-ui` for its own half.
 
 ## 2. Before you change anything
 
@@ -62,7 +64,7 @@ Check these for every fix. The file has the test.
 | You need a number, a before and after, a load test or a speed budget, or something is slow and nobody knows where | `references/measure.md` |
 | The user wants an audit, asks if the system will hold for more users or data, or a new system needs numbers before it is built | `references/audit.md` |
 | A page is slow to appear, jumps while it loads, ships large images, fonts or scripts, or is slow when the user goes back | `references/page-load.md` |
-| The page has loaded but clicks, typing, scrolling or motion feel slow, or the tab grows heavier the longer it stays open | `references/runtime.md` |
+| The page has loaded but clicks, typing or scrolling feel slow, frames drop across the page, or the tab grows heavier the longer it stays open | `references/runtime.md` |
 | You want to add, fix or remove a cache or a precomputed copy, users see old data, or a response may be stored by a CDN | `references/caching.md` |
 | A query, list, report, search or write is slow, or a rewritten query must keep the same result | `references/database.md` |
 | An index, column, constraint, rename or type change goes on a table that is in use, or a migration blocked the app | `references/migrations.md` |

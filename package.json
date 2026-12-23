@@ -1,6 +1,6 @@
 {
   "name": "vibe-performance",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "A skill that teaches AI coding agents to measure, audit and improve speed, scalability and reliability, with scripts that prove the result.",
   "type": "module",

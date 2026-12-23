@@ -1,7 +1,7 @@
 ---
 name: runtime
 owns: [slow clicks and typing, long tasks, giving the browser time to paint, layout and style cost, long lists, frame drops, browser memory leaks]
-open_when: "the page has loaded but clicks, typing, scrolling or motion feel slow, or the tab grows heavier the longer it stays open"
+open_when: "the page has loaded but clicks, typing or scrolling feel slow, frames drop across the page, or the tab grows heavier the longer it stays open"
 not_here: {the first load: page-load, server CPU and memory: cpu-memory, framework rendering settings: stack-nextjs}
 ---
 # Runtime
