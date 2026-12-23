@@ -9,7 +9,8 @@ The agent gets a short map, 15 topic files with the facts that are easy to get w
 **The easy way.** Paste this into your AI agent (Claude Code, Codex, Cursor or another one that can run commands):
 
 ```text
-Install the skill from https://github.com/imrishabhchauhan/vibe-performance for all my projects. Then tell me in three lines how to use it.
+Install the skill from https://github.com/imrishabhchauhan/vibe-performance for all my projects.
+Then tell me in three lines how to use it.
 ```
 
 **With one command.** `-g` means all your projects. Leave it out to install in the current project only.
