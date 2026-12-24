@@ -38,12 +38,11 @@ not_here: {general order for slow row security and paging: database, schema chan
 **Policies** (the safe order is in database)
 - Write `(select auth.uid()) = user_id`, name the role with `TO authenticated`, index `user_id`, and repeat `.eq('user_id', id)` in the query.
 - Several permissive policies for one role and action are joined with OR and all of them run. Merge them only with a before and after comparison of visible rows.
-- Put `SECURITY DEFINER` helpers in a schema that the Data API does not expose. In an exposed schema everyone with execute rights can call them, and by default that is everyone. Set `search_path = ''`; many copied samples leave it out.
-- Views skip row security unless they have `security_invoker = true` (see database), and the Data API exposes them like tables.
 
 **Data API**
 - It returns at most 1,000 rows by default and gives no error. A total or export computed in the client is then wrong. Count and sum in SQL; page with a stable order.
 - Time limits come from the role: `anon` 3 s, `authenticated` 8 s, and the secret key also ends at 8 s. For one slow report, set `statement_timeout` on a database function and call that. Do not raise it for the whole role.
+- supabase-js has no time limit of its own. Set `db: { timeout: 5000 }` in `createClient`, or `.abortSignal(AbortSignal.timeout(ms))` for one call. It repeats failed reads up to three times by itself, never writes, so count that before you add retries.
 - To see a plan, prefer SQL with `SET LOCAL ROLE authenticated` and `request.jwt.claims`. If you turn on `pgrst.db_plan_enabled`, turn it off again or limit it, because it shows your schema to API callers.
 
 **Connections**
@@ -65,6 +64,5 @@ not_here: {general order for slow row security and paging: database, schema chan
 ## Prove
 - Count auth requests for one page load in the Auth log, before and after. Expect 0 with `getClaims()`, asymmetric keys and a warm server.
 - Sign out in one browser, then repeat a request with the old access token. A sensitive action must fail. Note how long a normal read still works.
-- Read each table and view with only the publishable key. Any private row is a leak. List the functions that this key may run, and call them only in a test copy: some write.
 - Two users from two tenants subscribe to the same table. Change and delete a row of tenant A. User B must see no private value.
 - Insert 1,001 rows, read them through the client and count. 1,000 means the limit cut the result.

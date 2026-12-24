@@ -1,10 +1,10 @@
 ---
 name: vibe-performance
-description: "Use before answering, writing or reviewing anything about speed, load, cost or reliability, in any stack: a slow page, query or API, slow clicks, typing or scrolling, timeouts, memory, connection pools, caches, indexes, changes to a table in use, retries, queues, scaling, calls to a language model. Even when the answer looks obvious: it holds database, browser and cloud limits that the usual answer gets wrong, and scripts that measure. Covers finding the cause of something slow or costly, before-and-after numbers and benchmarks, audits, \"will it hold for more users or data\", safe migrations, database row security, and the architecture, targets and limits of a new system before it is built. Not for ordinary feature work, visual design, or one menu, dialog or animation that stutters or feels wrong."
+description: "Use before answering, writing or reviewing anything about speed, load, cost or reliability, in any stack: a slow page, query or API, slow clicks, typing or scrolling, timeouts, memory, connection pools, caches, indexes, changes to a table in use, retries, queues, scaling, calls to a language model. Even when the answer looks obvious: it holds database, browser and cloud limits that the usual answer gets wrong, and scripts that measure. Covers finding the cause of something slow or costly, before-and-after numbers and benchmarks, audits, \"will it hold for more users or data\", safe migrations, slow row security, and the architecture, targets and limits of a new system before it is built. Not for ordinary feature work, visual design, or one menu, dialog or animation that stutters or feels wrong."
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 # Vibe Performance
 
@@ -26,7 +26,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 "No change needed" is a full result. If the target is met or nothing fails at the expected load, say so with the numbers and stop.
 
-**Where this skill ends.** How a screen looks, reads or moves belongs to the skill `vibe-ui`, if it is installed. That includes one menu, dialog or animation that stutters, and the look of a loading state. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here. Asked for both: speed first, then `vibe-ui` for its own half.
+**Where this skill ends,** if the others are installed. `vibe-ui`: how a screen looks, reads or moves, one menu, dialog or animation that stutters, the look of a loading state. `vibe-security`: who may read or change what, keys, limits against abuse; row security that is slow stays here. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here too. Asked for both: speed first, then the other skill for its own half.
 
 ## 2. Before you change anything
 

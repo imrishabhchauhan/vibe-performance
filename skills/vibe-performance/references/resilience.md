@@ -1,6 +1,6 @@
 ---
 name: resilience
-owns: [connection pools, timeouts, retries, idempotency, job queues, backpressure, large uploads]
+owns: [connection pools, timeouts, retries, idempotency, job queues, scheduled jobs, backpressure, large uploads]
 open_when: "errors or timeouts under load, 'too many connections', duplicate jobs or charges, random 502s, a slow dependency takes the app down, or work moves to a queue"
 not_here: {slow SQL: database, lock timeouts during schema changes: migrations, adding servers or regions: infrastructure, cache stampedes: caching, model provider limits: ai-calls}
 ---
@@ -49,6 +49,10 @@ not_here: {slow SQL: database, lock timeouts during schema changes: migrations, 
 - Alarm on the age of the oldest job. Queue length says little, and a dead-letter alarm comes too late.
 - One hour of outage needs double capacity for an hour to catch up. Cap workers so that catch-up does not overload the database, and drop work nobody waits for any more.
 
+**Scheduled jobs**
+- Select by state, not by the clock: `due_at <= now() AND sent_at IS NULL`. "Trial ends in exactly 3 days" loses everybody of the night on which the job did not run.
+- Claim a batch, finish and mark each row, stop before the platform's time limit. The next run takes the rest.
+
 **Uploads**
 - Send large files straight to storage with a short-lived signed URL. The server picks the object key, under a tenant prefix.
 - Do not trust the browser's size or type. Limit the size in the signed request, then check size and first bytes before the file is used.
@@ -56,7 +60,7 @@ not_here: {slow SQL: database, lock timeouts during schema changes: migrations, 
 
 ## Defaults
 - Retries: 2 after the first try, exponential wait with full random jitter, and a retry budget of 10% of calls.
-- Pool wait: 1 to 3 s, then a clear error. Query: 5 s for a page, longer only for named jobs.
+- Pool wait: 1 to 3 s, then a clear error. Query: 5 s for a page, longer only for named jobs. Outside call inside a page: 2 to 3 s, and the page shows without it.
 - Overload: a fixed limit of requests in progress, then 503 with `Retry-After`. Refuse early, before the expensive work.
 - Limits per account. Limits per IP address block whole schools and offices.
 

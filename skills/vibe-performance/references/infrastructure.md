@@ -1,6 +1,6 @@
 ---
 name: infrastructure
-owns: [regions and round trips, per-request identity checks, cold starts, scaling reaction, replicas, cost per request, tracing and server metrics]
+owns: [regions and round trips, per-request identity checks, cold starts, scaling reaction, health checks and deploys, replicas, cost per request, tracing and server metrics]
 open_when: "every request is slow by about the same amount, the first request is slow, scaling comes too late, the cloud bill grows, or nobody can see where server time goes"
 not_here: {pools and retries and queues: resilience, sample sizes and load tests: measure, CDN and shared caches: caching, AWS settings: stack-aws}
 ---
@@ -39,6 +39,10 @@ not_here: {pools and retries and queues: resilience, sample sizes and load tests
 - In Kubernetes, CPU targets are a percentage of the **request**, not of the limit. The autoscaler checks every 15 s and waits 5 minutes before it scales down.
 - A container CPU limit works by pausing the process. Sign: high p99 with low average CPU. Check `nr_throttled` in the cgroup's `cpu.stat`.
 - Each new instance opens a pool. Check the total connections at maximum scale, not at normal scale.
+
+**Health checks and deploys**
+- The check that replaces a server asks only if this process answers. With a database query in it, one slow database makes every healthy server look broken, and all of them are replaced at once. Dependencies go into a separate readiness check or an alarm.
+- 502 errors during a deploy: the process ends before the load balancer stops sending. On `SIGTERM` keep answering until the balancer has noticed, finish open requests, then exit, all within the platform's stop time. `npm start` as the first process may not pass the signal on: start `node` itself.
 
 **Replicas**
 - A replica is behind the primary. After a write, read from the primary for that user, or wait for the position (PostgreSQL 19: `WAIT FOR LSN`).

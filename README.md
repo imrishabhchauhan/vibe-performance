@@ -58,14 +58,18 @@ Ask in your own words. The skill starts when the work is about speed, load, cost
 
 To call it by name, type `/vibe-performance` in Claude Code or `$vibe-performance` in Codex. Do this with small models: they often do not start a skill by themselves.
 
-## Vibe UI or Vibe Performance?
+## The family
 
-| You say                                                                                                 | Skill                                                  |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| "The menu stutters when it opens." "The home page looks dated." "Show something while the table loads." | [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui) |
-| "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our cloud bill doubled."            | Vibe Performance                                       |
+Each skill says where it ends, so one job starts one skill. They also work alone.
 
-You can install both. Each one says where it ends, so one job starts one skill. We checked this on 23 December 2026 with Claude Opus 5.6 and both skills installed: 12 of 12 plain requests started only the right one. "Slow and ugly, fix both" starts both.
+| You say                                                                                | Skill                                                                    |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| "The menu stutters when it opens." "The home page looks dated." "Name this button."    | [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui)                   |
+| "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our bill doubled." | Vibe Performance                                                         |
+| "Can other customers open this?" "Our key leaked." "Add coupon codes."                 | [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       |
+| "Write the sales page." "Shorten this email." "This sounds like AI."                   | [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) |
+
+All four with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
 
 ## Scripts
 
@@ -115,7 +119,9 @@ We measured it on 23 December 2026 with 120 short work requests, eight for each 
 
 We also gave Opus 29 of these requests with the skill installed and never named: 10 that it had missed at least once and 19 that it had passed. It went from 74% to 95%.
 
-Limits of this test:
+For version 2.1 we tested the new facts on 24 December 2026 with 13 requests that at least one of the two models had missed. All points right in every run: Haiku 12 of 13 with the topic file. Opus had missed six of them, and got all six with it.
+
+Limits of these tests:
 
 - A model wrote the requests from the rules of the skill, and a model judged the answers.
 - In whole tasks with clear instructions, one run each, Opus did about as well without the skill. The gain is in the details that a task does not mention.

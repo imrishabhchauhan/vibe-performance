@@ -1,6 +1,6 @@
 ---
 name: page-load
-owns: [largest contentful paint parts, image and script priority, lazy loading, layout shift, web fonts and subsetting, back/forward cache, prefetch and prerender]
+owns: [largest contentful paint parts, image and script priority, lazy loading, layout shift, web fonts and subsetting, scripts of other companies, back/forward cache, prefetch and prerender]
 open_when: "a page is slow to appear, jumps while it loads, ships large images, fonts or scripts, or is slow when the user goes back"
 not_here: {slow clicks and scrolling: runtime, response cache headers: caching, server and region distance: infrastructure, framework settings: stack-nextjs}
 ---
@@ -32,6 +32,11 @@ not_here: {slow clicks and scrolling: runtime, response cache headers: caching, 
 **What the LCP score hides**
 - Do not fade in the LCP element. With a CSS keyframe fade from `opacity: 0`, Chromium never counted the headline and reported a small paragraph: a good score that is wrong. With a class transition or a script that sets the final style, LCP came when the fade ended (600 ms fade: about +600 ms). A move without opacity was counted at the first paint.
 - LCP stops at the first tap, key or scroll. It skips full-screen backgrounds and blurry placeholders, and an inline `<svg>` does not count.
+
+**Scripts of other companies** (tag manager, chat, heat map, ad pixels)
+- Load the page once with them blocked. The difference is their price: show it to the person who asked for them, and remove what nobody uses before you delay anything.
+- Chat: a light button of your own, the widget loads on the first click. The rest: `async`, after the main content, and tracking only after consent where the law asks for it.
+- A tag manager adds scripts without a release, so set the budget on the live page, not on the build.
 
 **Layout shift**
 - Shifts within 500 ms after a tap or key do not count; a tap that waits longer for the network does. Reserve the space at once.

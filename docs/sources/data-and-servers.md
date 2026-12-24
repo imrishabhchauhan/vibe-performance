@@ -78,7 +78,7 @@ MongoDB, Django, Rails, Laravel, Go, Supabase and AWS lines come from the offici
 | stack-supabase | Token life, `session_id` check and its limit | https://supabase.com/docs/guides/auth/sessions | 2026-12-23 |
 | stack-supabase | Claims change with a new token | https://supabase.com/docs/guides/auth/custom-claims-and-role-based-access-control-rbac | 2026-12-23 |
 | stack-supabase | `setAll` cache headers | https://supabase.com/docs/guides/auth/server-side/nextjs | 2026-12-23 |
-| stack-supabase | Policy form, `TO`, extra filter, definer helpers, `search_path`, views | https://supabase.com/docs/guides/database/postgres/row-level-security , https://supabase.com/docs/guides/troubleshooting/rls-performance-and-best-practices-Z5Jjwv | 2026-12-23 |
+| stack-supabase | Policy form, `TO`, extra filter | https://supabase.com/docs/guides/database/postgres/row-level-security , https://supabase.com/docs/guides/troubleshooting/rls-performance-and-best-practices-Z5Jjwv | 2026-12-23 |
 | stack-supabase | Advisor numbers and CLI | https://supabase.com/docs/guides/database/database-advisors | 2026-12-23 |
 | stack-supabase | 1,000 rows; role time limits; plan setting | https://supabase.com/docs/reference/javascript/select , https://supabase.com/docs/guides/database/postgres/timeouts , https://supabase.com/docs/guides/api/query-plans | 2026-12-23 |
 | stack-supabase | Addresses, modes, prepared statements, postgres.js pipeline | https://supabase.com/docs/guides/database/connecting-to-postgres , https://supabase.com/docs/guides/database/postgres-js | 2026-12-23 |
@@ -123,6 +123,10 @@ MongoDB, Django, Rails, Laravel, Go, Supabase and AWS lines come from the offici
 | resilience | Outbox: write the message with the data, send it afterwards | https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html | 2026-12-23 |
 | resilience | A provider forgets old idempotency keys | https://docs.stripe.com/api/idempotent_requests | 2026-12-23 |
 | migrations | A foreign key takes SHARE ROW EXCLUSIVE on both tables, also with NOT VALID | PG/sql-altertable.html , PG/explicit-locking.html | 2026-12-23 |
+| stack-supabase | supabase-js: no time limit by default, `db.timeout`, `.abortSignal()`, up to 3 repeats for GET, HEAD and OPTIONS only | https://github.com/supabase/supabase-js (PostgrestClient.ts, PostgrestBuilder.ts, types.ts) | 2026-12-24 |
+| infrastructure | A check of dependencies can take every server out at once | https://aws.amazon.com/builders-library/implementing-health-checks/ | 2026-12-24 |
+| infrastructure | `SIGTERM` during a deploy; `npm start` as first process | https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-connection-draining.html , https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md | 2026-12-24 |
+| resilience | A job that selects by exact date loses the night on which it did not run; batches | Model test 2026-12-24: at least one model left it out without the file | 2026-12-24 |
 
 ## Defaults without a source
 These are starting values, worded as defaults in the files: page query limit 5 s, pool wait 1 to 3 s, 2 retries, backfill batches of 5,000 keys and under 1 s, token life 5 to 60 minutes for normal reads, "CPU under half of elapsed time means waiting", "nothing above 5% means stop".

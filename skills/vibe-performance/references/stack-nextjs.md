@@ -30,7 +30,7 @@ Checked 2026-12-23 against Next.js 16.5 (App Router). **First read the installed
 ## Traps
 **Caching**
 - Without Cache Components, a plain `fetch` in a page that uses no request data runs once during `next build` and stays frozen until the next deploy.
-- `'use cache'` keeps entries in the memory of one server process. On serverless they mostly do not survive between requests, and a deploy empties them. `'use cache: remote'` is shared but costs a network trip, so use it only where hits are frequent.
+- `'use cache'` keeps entries in the memory of one server process. On serverless they mostly do not survive between requests, and a deploy empties them. `'use cache: remote'` is shared but costs a network trip, so use it only where hits are frequent. Its entries can outlive a deploy as long as the function's code and settings are the same: after a migration or a change in the CMS, purge the tag.
 - Set `cacheLife` every time. The default is 5 minutes in the browser, 15 minutes on the server, and no end date.
 - A lifetime with `revalidate: 0` or `expire` under 5 minutes takes that part out of the static page.
 - `cookies()`, `headers()` and `searchParams` inside `'use cache'` throw, sometimes only at run time. Read them outside and pass the value; it becomes part of the key.
@@ -55,9 +55,11 @@ Checked 2026-12-23 against Next.js 16.5 (App Router). **First read the installed
 
 **React**
 - The React Compiler is off by default (`reactCompiler: true` plus its Babel plugin). It memoizes components and hooks, not plain functions, and does not share results between components. Leave existing `useMemo` in place when you turn it on.
+- TanStack Query: `initialData` counts for every key of the hook, so a new filter shows the first list as fresh. Give it only to the first key, or hydrate the query from the server.
 
 **Build and hosting**
-- 16 builds with Turbopack and stops if it finds a custom webpack config; `--webpack` keeps the old way.
+- 16 builds with Turbopack and stops if it finds a custom webpack config; `--webpack` keeps the old way. Next.js 17 (early 2027) has no webpack at all, and 16 gets fixes until late 2028: plan the move of custom loaders.
+- A file path built from variables (`path.join(process.cwd(), folder, name)`) makes file tracing pack whole folders into the function. Use a fixed path, or `outputFileTracingIncludes` and `outputFileTracingExcludes`.
 - 16 no longer prints route sizes. Use `npx next analyze` (16.1+; `--output` writes files).
 - nginx holds streamed pages: send `X-Accel-Buffering: no`.
 - Several servers: tags are tracked per process. Set a shared cache handler, the same `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` and a `deploymentId`, or a purge reaches one server only.
@@ -65,7 +67,7 @@ Checked 2026-12-23 against Next.js 16.5 (App Router). **First read the installed
 ## Defaults
 - Personal pages: no shared cache; static shell plus `<Suspense>` around the personal part.
 - Shared lists: `'use cache'`, `cacheLife('minutes')`, one tag per list and one per item.
-- Turn on Cache Components in its own change, not together with another fix.
+- New projects have Cache Components on. In an older one, turn it on in its own change, not together with another fix.
 
 ## Prove
 - Save as a user, reload as the same user and as a second user, with `next start` and two server processes. An old value for the first user is a failure.

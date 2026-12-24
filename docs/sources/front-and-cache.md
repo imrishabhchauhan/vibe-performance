@@ -76,3 +76,9 @@ Own tests ran on 2026-12-23 on Windows 11 with Node.js, k6 2.3.0 and Chromium 16
 | page-load | Hide private content on `pagehide`, because the restored page shows before any check | https://web.dev/articles/bfcache | 2026-12-23 |
 | ai-calls | A batch can end with part of the answers | https://developers.openai.com/api/docs/guides/batch | 2026-12-23 |
 | measure | 59, 299 and 2,995 runs give a 95% chance of one run above p95, p99 and p99.9 for independent runs | Calculated: ln(0.05) / ln(p) | 2026-12-23 |
+| stack-nextjs | Entries of `'use cache: remote'` outlive a deploy while the function code, the Next.js version and the variables it reads stay the same | https://nextjs.org/docs/app/api-reference/directives/use-cache-remote | 2026-12-24 |
+| stack-nextjs | Next.js 17 (early 2027) removes webpack; 16 LTS until late 2028 | https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack | 2026-12-24 |
+| stack-nextjs | New projects have Cache Components on | https://nextjs.org/docs/app/api-reference/cli/create-next-app | 2026-12-24 |
+| stack-nextjs | File tracing, includes and excludes | https://nextjs.org/docs/app/api-reference/config/next-config-js/output | 2026-12-24 |
+| stack-nextjs | `initialData` counts for each key | https://tanstack.com/query/latest/docs/framework/react/guides/initial-query-data | 2026-12-24 |
+| page-load | Scripts of other companies: measure without them, remove, load late | https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript ; Model test 2026-12-24: at least one model left it out without the file | 2026-12-24 |

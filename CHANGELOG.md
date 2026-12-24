@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- New: scripts of other companies, scheduled jobs that lose a night, health checks that take every server down, clean stops during a deploy, time limits in supabase-js, file tracing, `initialData` in TanStack Query, the end of webpack in Next.js 17.
+- Corrected: entries of `'use cache: remote'` can outlive a deploy.
+- Rules on who may read what moved to Vibe Security. Row security that is slow stays here.
+
 ## 2.0.1
 
 - Says where this skill ends and Vibe UI begins. A single menu or animation that stutters no longer starts both skills.
