@@ -71,8 +71,9 @@ Each skill has one job. It says where that job ends and which skill goes on. A j
 | "Can other customers open this?" "Our key leaked." "Add coupon codes."                 | [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       |
 | "Write the sales page." "Shorten this email." "This sounds like AI."                   | [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) |
 | "Why are we not on Google?" "We change our domain." "ChatGPT never names us."          | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 |
+| "What do people say about this tool?" "Read this post with all its comments."          | [Vibe Researcher](https://github.com/imrishabhchauhan/vibe-researcher)   |
 
-All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+All six with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
 
 **How Vibe Performance works with the others:**
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- Names the new sister skill Vibe Researcher and says what it does.
+
 ## 2.2.0
 
 - New in `audit`: a million users, twenty years. Which decisions are hard to change in a full table (IDs, customer key, logs cut by month, lists with a cursor), what waits and for which number, and a round for each stage that tests the worst risk first.
