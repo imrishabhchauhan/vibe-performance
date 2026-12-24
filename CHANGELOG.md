@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.2
+
+- Names all four sister skills, says what each of them decides, and in which order they work on one job. Asked to check everything, it starts each one that fits and gives one list.
+- New: a public page that gets faster keeps its text and links in the first HTML. Who may use an AI feature, and how often, belongs to Vibe Security.
+- The README shows how the skills work together. A check on every change finds a missing or wrong reference.
+
 ## 2.1.1
 
 - Says where this skill ends and Vibe SEO begins.

@@ -4,7 +4,7 @@ description: "Use before answering, writing or reviewing anything about speed, l
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.1.1"
+  version: "2.1.2"
 ---
 # Vibe Performance
 
@@ -26,7 +26,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 "No change needed" is a full result. If the target is met or nothing fails at the expected load, say so with the numbers and stop.
 
-**Where this skill ends,** if the others are installed. `vibe-ui`: how a screen looks, reads or moves, one menu, dialog or animation that stutters, the look of a loading state. `vibe-security`: who may read or change what, keys, limits against abuse; row security that is slow stays here. `vibe-seo`: being found in search. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here too. Asked for both: speed first, then the other skill for its own half.
+**Where this skill ends,** if the others are installed. `vibe-ui`: how a screen looks, reads or moves, one menu, dialog or animation that stutters, the look of a loading state. `vibe-security`: who may read or change what, keys, limits against abuse; row security that is slow stays here. `vibe-seo`: being found in search. `vibe-copywriting`: what customers are told about an outage, a limit or a price. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here too. Asked for both: speed first, then the other skill for its own half; a new page is measured when its look stands. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. Before you change anything
 
@@ -54,6 +54,7 @@ Check these for every fix. The file has the test.
 - A cache key holds everything that changes the answer, and a personal response is never stored for others (`caching`).
 - Row security stays on. Bypassing it is the last resort, not the first fix (`database`).
 - Nothing about a user stays in a server's shared memory between requests.
+- A public page still has its text and real links in the first HTML: what loads only on scroll or click, search does not find.
 - A retried write happens once (`resilience`).
 - A migration holds up neither reads nor writes for longer than agreed, and the old code still works beside the new schema (`migrations`).
 

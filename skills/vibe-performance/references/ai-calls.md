@@ -47,7 +47,7 @@ Limits, prices and minimum sizes differ by provider and change often. Read the p
 ## Defaults
 - Chat: stream; timeout to first token 15 to 30 s; at most 1 retry, and only before the first token.
 - Background: batch or queue; up to 5 tries with growing, random waits.
-- Every public AI feature: sign-in or a bot check, a limit per user, an input and output limit per request, and a monthly spending limit with an alert before it is reached.
+- Every public AI feature: an input and output limit per request, and a spending limit per day and per month with an alert before it is reached. Who may ask, and how often, is a matter for the skill `vibe-security`; without it, add sign-in or a bot check and a limit per user.
 - Report the median and p95 of time to first token, and cost per finished task, not per call.
 
 ## Prove

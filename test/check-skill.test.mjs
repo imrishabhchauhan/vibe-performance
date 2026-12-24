@@ -16,10 +16,10 @@ let count = 0;
 /** A copy of the skill with one thing broken on purpose. */
 function broken(file, change) {
   const copy = join(work, String((count += 1)));
-  for (const part of ['skills', 'package.json', 'CHANGELOG.md', '.claude-plugin'])
+  for (const part of ['skills', 'package.json', 'CHANGELOG.md', '.claude-plugin', 'README.md'])
     cpSync(join(root, part), join(copy, part), { recursive: true });
   if (file) {
-    const path = join(copy, file.startsWith('skills') || !file.includes('.md') ? file : `skills/${skill}/${file}`);
+    const path = join(copy, file.startsWith('skills') || file === 'README.md' || !file.includes('.md') ? file : `skills/${skill}/${file}`);
     const before = readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
     const text = change(before);
     assert.notEqual(text, before, 'the planted fault changed nothing');
@@ -46,6 +46,9 @@ const FAULTS = [
   ['a map that differs from the files', 'SKILL.md', (t) => t.replace(/\| [A-Z][^|]+ \| `references\//, '| Something else | `references/'), /the map differs/],
   ['a description over the limit', 'SKILL.md', (t) => t.replace('description: "', `description: "${'word '.repeat(210)}`), /the limit is 1024/],
   ['a key that some clients refuse', 'SKILL.md', (t) => t.replace('license: MIT', 'license: MIT\nmodel: best'), /"model" is not portable/],
+  ['a border that forgets a sister', 'SKILL.md', (t) => t.replaceAll('`vibe-copywriting`', 'another skill'), /does not name vibe-copywriting/],
+  ['a sister that does not exist', ref(first), (t) => `${t}\nSee the skill \`vibe-poetry\`.\n`, /"vibe-poetry", which does not exist/],
+  ['a README without a sister', 'README.md', (t) => t.replaceAll('imrishabhchauhan/vibe-copywriting)', 'imrishabhchauhan/gone)'), /has no link to vibe-copywriting/],
   ['two versions', 'package.json', (t) => t.replace(/"version": "[^"]+"/, '"version": "9.9.9"'), /version: \{/],
 ];
 for (const [name, file, change, expected] of FAULTS) test(`finds ${name}`, () => assert.match(broken(file, change), expected));

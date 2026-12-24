@@ -1,7 +1,7 @@
 {
   "name": "vibe-performance",
   "displayName": "Vibe Performance",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Measure, audit and improve speed, scalability and reliability in any stack, with scripts that prove the result.",
   "author": {
     "name": "Rishabh Chauhan",

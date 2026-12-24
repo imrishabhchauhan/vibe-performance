@@ -27,6 +27,8 @@ claude plugin install vibe-performance --marketplace imrishabhchauhan/vibe-perfo
 
 **In the Claude app, without a terminal.** Download `vibe-performance.zip` from the [latest release](https://github.com/imrishabhchauhan/vibe-performance/releases/latest). In Claude, open Plugins, then Add, then Upload skill (or Upload plugin), and choose the file.
 
+**The whole family with one command.** See [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+
 Start a new session after the install. The scripts need Node 22 or later and install nothing. `route-weight.mjs` also needs an installed Chrome, Edge, Chromium or Brave, and `pg-health.sql` needs `psql`. Without them the agent still has all the topic files.
 
 <details>
@@ -60,7 +62,7 @@ To call it by name, type `/vibe-performance` in Claude Code or `$vibe-performanc
 
 ## The family
 
-Each skill says where it ends, so one job starts one skill. They also work alone.
+Each skill has one job. It says where that job ends and which skill goes on. A job with several sides starts several of them. Each one also works alone.
 
 | You say                                                                                | Skill                                                                    |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -71,6 +73,15 @@ Each skill says where it ends, so one job starts one skill. They also work alone
 | "Why are we not on Google?" "We change our domain." "ChatGPT never names us."          | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 |
 
 All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+
+**How Vibe Performance works with the others:**
+
+- **Slow and ugly:** speed first, then Vibe UI does its half. A new page is measured when its look stands.
+- **A public page that gets faster** keeps its text and its links in the first HTML. Search does not find what loads only on a click or a scroll. The rest about search belongs to Vibe SEO.
+- **Row security** that is slow belongs here. Row security that lets the wrong person in belongs to Vibe Security.
+- **An AI feature:** the size of a request and the budget belong here. Who may ask, and how often, belongs to Vibe Security.
+- **A notice about an outage:** the facts come from here, the words from Vibe Copywriting.
+- **A full check** with several of them gives one list: each fault once, the worst first.
 
 ## Scripts
 

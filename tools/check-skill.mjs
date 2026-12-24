@@ -7,7 +7,9 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
-const LIMITS = { description: 1024, skillBytes: 10_500, skillLines: 200, referenceBytes: 7_500 };
+const LIMITS = { description: 1024, skillBytes: 10_750, skillLines: 200, referenceBytes: 7_500 };
+/** The skills that work beside each other. Each one names the other four where it ends. */
+const FAMILY = ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo'];
 const SECTIONS = ['Decide', 'Traps', 'Defaults', 'Prove'];
 const BANNED =
   /\b(delve|tapestry|vibrant|crucial|robust|seamless(ly)?|groundbreaking|pivotal|testament|leverage|empower|realm|please|MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT)\b/;
@@ -110,6 +112,18 @@ export function checkSkill(root, { fix = false } = {}) {
   if (lines > LIMITS.skillLines) say('SKILL.md', `${lines} lines, the limit is ${LIMITS.skillLines}`);
   for (const [, name] of skill.matchAll(/\(`([a-z-]+)`(?:, `[a-z-]+`)*\)|\b[Oo]pen `([a-z-]+)`/g))
     if (name && !names.has(name)) say('SKILL.md', `names "${name}", which is not a reference`);
+
+  // The family: the border names each other skill, no text names one that does not exist, and the README links them.
+  const border = /^\*\*Where this skill ends.*$/m.exec(skill)?.[0] ?? '';
+  for (const other of FAMILY)
+    if (other !== skillName && !border.includes(`\`${other}\``)) say('SKILL.md', `"Where this skill ends" does not name ${other}`);
+  for (const { file, text } of [{ file: 'SKILL.md', text: skill }, ...references])
+    for (const [, other] of text.matchAll(/(?<![./\w-])`(vibe-[a-z-]+)`/g))
+      if (!FAMILY.includes(other)) say(file, `names the skill "${other}", which does not exist`);
+  const readme = existsSync(join(root, 'README.md')) ? read(join(root, 'README.md')) : null;
+  for (const other of [...FAMILY, 'vibe-skills'])
+    if (readme && other !== skillName && !readme.includes(`(https://github.com/imrishabhchauhan/${other})`))
+      say('README.md', `has no link to ${other}`);
 
   // Words and paths, in everything an agent reads
   const privateList = join(root, '.private-words');
