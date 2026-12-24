@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2
+
+- Names the new sister skill Vibe Marketing and says what it does.
+
 ## 2.2.1
 
 - Names the new sister skill Vibe Researcher and says what it does.

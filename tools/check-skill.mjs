@@ -9,7 +9,7 @@ import { parse } from 'yaml';
 
 const LIMITS = { description: 1024, skillBytes: 10_750, skillLines: 200, referenceBytes: 7_500 };
 /** The skills that work beside each other. Each one names the other five where it ends. */
-const FAMILY = ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo', 'vibe-researcher'];
+const FAMILY = ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo', 'vibe-researcher', 'vibe-marketing'];
 const SECTIONS = ['Decide', 'Traps', 'Defaults', 'Prove'];
 const BANNED =
   /\b(delve|tapestry|vibrant|crucial|robust|seamless(ly)?|groundbreaking|pivotal|testament|leverage|empower|realm|please|MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT)\b/;
