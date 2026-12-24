@@ -68,8 +68,9 @@ Each skill says where it ends, so one job starts one skill. They also work alone
 | "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our bill doubled." | Vibe Performance                                                         |
 | "Can other customers open this?" "Our key leaked." "Add coupon codes."                 | [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       |
 | "Write the sales page." "Shorten this email." "This sounds like AI."                   | [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) |
+| "Why are we not on Google?" "We change our domain." "ChatGPT never names us."          | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 |
 
-All four with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
 
 ## Scripts
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Says where this skill ends and Vibe SEO begins.
+
 ## 2.1.0
 
 - New: scripts of other companies, scheduled jobs that lose a night, health checks that take every server down, clean stops during a deploy, time limits in supabase-js, file tracing, `initialData` in TanStack Query, the end of webpack in Next.js 17.

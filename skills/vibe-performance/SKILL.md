@@ -4,7 +4,7 @@ description: "Use before answering, writing or reviewing anything about speed, l
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 # Vibe Performance
 
@@ -26,7 +26,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 "No change needed" is a full result. If the target is met or nothing fails at the expected load, say so with the numbers and stop.
 
-**Where this skill ends,** if the others are installed. `vibe-ui`: how a screen looks, reads or moves, one menu, dialog or animation that stutters, the look of a loading state. `vibe-security`: who may read or change what, keys, limits against abuse; row security that is slow stays here. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here too. Asked for both: speed first, then the other skill for its own half.
+**Where this skill ends,** if the others are installed. `vibe-ui`: how a screen looks, reads or moves, one menu, dialog or animation that stutters, the look of a loading state. `vibe-security`: who may read or change what, keys, limits against abuse; row security that is slow stays here. `vibe-seo`: being found in search. Page load, a measured layout shift score, and slow clicks, typing or scrolling stay here too. Asked for both: speed first, then the other skill for its own half.
 
 ## 2. Before you change anything
 
