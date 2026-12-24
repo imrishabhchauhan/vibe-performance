@@ -4,7 +4,7 @@ description: "Use before answering, writing or reviewing anything about speed, l
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.1.2"
+  version: "2.2.0"
 ---
 # Vibe Performance
 
@@ -22,7 +22,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 | A complaint: "it times out", "the bill doubled" | **Improve.** Section 3, and the "Ask before" list still holds | The cause with its number, and the fix or the question |
 | Make it faster, cheaper, stable | **Improve.** Section 3 | The same measurement before and after |
 | Check this migration, cache or index | **Review the change.** Open its file and judge the real risk | Safe or not, and the safe form |
-| A new system or a big new feature | **Plan.** Open `audit`, settle the targets | Targets and limits. No code before a yes to them |
+| A new system or a big new feature | **Plan.** Open `audit`, settle the targets, think of a million users | Targets, limits, what waits. No code before a yes |
 
 "No change needed" is a full result. If the target is met or nothing fails at the expected load, say so with the numbers and stop.
 

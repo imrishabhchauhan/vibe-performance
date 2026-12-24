@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0
+
+- New in `audit`: a million users, twenty years. Which decisions are hard to change in a full table (IDs, customer key, logs cut by month, lists with a cursor), what waits and for which number, and a round for each stage that tests the worst risk first.
+
 ## 2.1.2
 
 - Names all four sister skills, says what each of them decides, and in which order they work on one job. Asked to check everything, it starts each one that fits and gives one list.

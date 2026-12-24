@@ -1,6 +1,6 @@
 ---
 name: audit
-owns: [audit order, capacity estimate, what counts as a finding, rank and format of findings, targets for a new system, data loss and recovery questions]
+owns: [audit order, capacity estimate, what counts as a finding, rank and format of findings, targets for a new system, decisions that are hard to change later, data loss and recovery questions]
 open_when: "the user wants an audit, asks if the system will hold for more users or data, or a new system needs numbers before it is built"
 not_here: {how to measure one action: measure, scaling speed and cost per request: infrastructure, retries and queues: resilience}
 ---
@@ -68,7 +68,18 @@ Mark each number **measured**, **calculated** or **assumed**.
 | Monthly limit in money | Everything above |
 | Personal or payment data, and in which country | Region, encryption, logs |
 
-Start with the smallest design that meets the numbers: one app, one database, a queue only for work that may finish later. For each part you leave out, write the number that would bring it in.
+Start with the smallest design that meets the numbers: one app, one database, a queue only for work that may finish later.
+
+**A million users, twenty years.** Decide now what is hard to change in a full table. The rest waits for its number, and the plan names both.
+
+| Hard to change later: now | Waits for its number |
+|---|---|
+| IDs that do not run out: `bigint` or UUIDv7 (`integer` ends at 2.1 billion) | Read replica: reads fill 70% of the main database |
+| The customer in each large table, first in its indexes | Own service for cache, queue or search: the database misses its target because of that work |
+| Logs, events and messages cut by month from the first day, with an end date. To cut a full table later is a project | Splitting by customer: the largest table outgrows one server |
+| Lists with a cursor and a highest page size | Second region: the loss or the distance that the owner does not accept |
+
+**Each stage is a round:** list what could stop the product, also what sounds unlikely (a provider ends, a region is down, the one person who knows is gone). Test the worst first, then build. The next round comes at ten times the load, at 70% of a limit, or after a year. Database, runtime and framework get a new version each year: PostgreSQL ends a version after five years, and five steps at once is a project.
 
 ## Prove
 - Put the peak into a load test and find the first limit. Fail: it is not the one you calculated.

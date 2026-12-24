@@ -127,6 +127,8 @@ MongoDB, Django, Rails, Laravel, Go, Supabase and AWS lines come from the offici
 | infrastructure | A check of dependencies can take every server out at once | https://aws.amazon.com/builders-library/implementing-health-checks/ | 2026-12-24 |
 | infrastructure | `SIGTERM` during a deploy; `npm start` as first process | https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-connection-draining.html , https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md | 2026-12-24 |
 | resilience | A job that selects by exact date loses the night on which it did not run; batches | Model test 2026-12-24: at least one model left it out without the file | 2026-12-24 |
+| audit | PostgreSQL supports a major version for five years; `integer` ends at 2,147,483,647 | https://www.postgresql.org/support/versioning/ , https://www.postgresql.org/docs/current/datatype-numeric.html | 2026-12-24 |
+| audit | Log table cut by month, and what waits with its number | Model test 2026-12-24: left out in 2 of 2 runs without the file | 2026-12-24 |
 
 ## Defaults without a source
 These are starting values, worded as defaults in the files: page query limit 5 s, pool wait 1 to 3 s, 2 retries, backfill batches of 5,000 keys and under 1 s, token life 5 to 60 minutes for normal reads, "CPU under half of elapsed time means waiting", "nothing above 5% means stop".
