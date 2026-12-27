@@ -12,6 +12,7 @@ Ask in this order for each statement:
 2. **Does it scan the table under a strong lock?** If yes, split it into `NOT VALID` and `VALIDATE`.
 3. **Can it wait behind another transaction?** Every `ALTER TABLE` can, even an instant one. Give it a lock timeout and a retry.
 4. **Does the old app version still work after it?** Old and new code run together during a deploy. Add first, release code, remove in a later release.
+5. **Does the way back survive new data?** After a rename or a new format, old code meets rows that it does not know. Try it before the day: on a copy, write with the new code, return to the old code, open those rows.
 
 PostgreSQL forms, tested on version 19 by comparing the table's file before and after:
 

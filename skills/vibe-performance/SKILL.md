@@ -4,7 +4,7 @@ description: "Use before answering, writing or reviewing anything about speed, l
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "2.2.2"
+  version: "2.3.0"
 ---
 # Vibe Performance
 

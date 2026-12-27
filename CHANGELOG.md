@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Migrations: after a rename or a new format, old code meets rows that it does not know. The plan now asks for a test of the way back before the day: write with the new code on a copy, return to the old code, open those rows. A small gain: 0 of 10 old answers asked for this test, now 4 of 10 (second judge: 2 of 10).
+
 ## 2.2.2
 
 - Names the new sister skill Vibe Marketing and says what it does.
